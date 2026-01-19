@@ -1,0 +1,90 @@
+<html>
+<head>
+<title>Mini Calculator</title>
+<style>
+  /* This part centers the calculator box on your screen */
+  body { 
+    font-family: sans-serif; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    margin: 0; 
+    background-color: #f4f4f9; 
+  }
+
+  /* This adds the nice white box around your calculator */
+  .calculator-container { 
+    text-align: center; 
+    padding: 40px; 
+    background-color: white; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    border: 1px solid #eee;
+  }
+
+  input { font-size: 20px; padding: 10px; margin: 10px 0; width: 200px; border: 1px solid #ccc; border-radius: 5px; }
+  button { font-size: 24px; padding: 15px 30px; margin: 5px; cursor: pointer; background-color: #f0f0f0; border: 2px solid #ccc; border-radius: 8px; transition: 0.2s; }
+  button:hover { background-color: #ddd; }
+  
+  #myAnswer h1 { color: #333; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Everything is now wrapped inside this centered container -->
+<div class="calculator-container">
+  <h3>Type in your two numbers and watch the magic!</h3>
+
+  <form id="form1">
+    Enter Number 1: <input type="number" id="num1"><br>
+    Enter Number 2: <input type="number" id="num2"><br>
+  </form>
+
+  <button onclick="sum()">+</button>
+  <button onclick="subtract()">-</button>
+  <button onclick="multiply()">*</button>
+  <button onclick="divide()">/</button>
+  <button onclick="resetAll()" style="background-color: #ffcccc;">Clear</button>
+
+  <div id="myAnswer"></div>
+</div>
+
+<script>
+function sum() {
+    var number1 = parseFloat(document.getElementById('num1').value);
+    var number2 = parseFloat(document.getElementById('num2').value);
+    var total = number1 + number2;
+    document.getElementById('myAnswer').innerHTML = "<h1>The sum is " + total + "</h1>";
+}
+
+function subtract() {
+    var number1 = parseFloat(document.getElementById('num1').value);
+    var number2 = parseFloat(document.getElementById('num2').value);
+    var diff = number1 - number2;
+    document.getElementById('myAnswer').innerHTML = "<h1>The difference is " + diff + "</h1>";
+}
+
+function multiply() {
+    var number1 = parseFloat(document.getElementById('num1').value);
+    var number2 = parseFloat(document.getElementById('num2').value);
+    var multi = number1 * number2;
+    document.getElementById('myAnswer').innerHTML = "<h1>The product is " + multi + "</h1>";
+}
+
+function divide() {
+    var number1 = parseFloat(document.getElementById('num1').value);
+    var number2 = parseFloat(document.getElementById('num2').value);
+    var div = number1 / number2;
+    document.getElementById('myAnswer').innerHTML = "<h1>The quotient is " + div + "</h1>";
+}
+
+function resetAll() {
+    document.getElementById('num1').value = "";
+    document.getElementById('num2').value = "";
+    document.getElementById('myAnswer').innerHTML = "";
+}
+</script>
+
+</body>
+</html>
